@@ -1,0 +1,570 @@
+\documentclass[12pt]{article}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{cmap}
+\usepackage[paperwidth=1000mm, paperheight=707mm, margin=0pt]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{tgpagella}
+\usepackage{newpxmath}
+\usepackage{anyfontsize}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{qrcode}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=8000
+\exhyphenpenalty=8000
+
+\definecolor{PaperBg}{HTML}{F2ECDD}
+\definecolor{PaperLight}{HTML}{F8F4E9}
+\definecolor{SandBg}{HTML}{E4D9C3}
+\definecolor{CardBorder}{HTML}{B9AC93}
+\definecolor{Hairline}{HTML}{CFC3AB}
+\definecolor{InkDark}{HTML}{26232B}
+\definecolor{BodyInk}{HTML}{36323A}
+\definecolor{SlateInk}{HTML}{5B5760}
+\definecolor{Ochre}{HTML}{C8902E}
+\definecolor{OchreDk}{HTML}{9A6514}
+\definecolor{OchreLt}{HTML}{E2B455}
+\definecolor{OnDark}{HTML}{E6DDC8}
+
+\definecolor{ColCo}{HTML}{2B6E6A}
+\definecolor{ColPt}{HTML}{B4432F}
+\definecolor{ColF1}{HTML}{2F4C80}
+\definecolor{ColF2}{HTML}{4F7F4B}
+\definecolor{ColF3}{HTML}{85385F}
+
+\newcommand{\FontSec}{\fontsize{27.0}{29.5}\selectfont}
+\newcommand{\FontSub}{\fontsize{19.5}{22.2}\selectfont}
+\newcommand{\FontMath}{\fontsize{20.5}{22.5}\selectfont}
+\newcommand{\FontBody}{\fontsize{18.0}{20.8}\selectfont}
+\newcommand{\FontCap}{\fontsize{16.0}{18.4}\selectfont}
+\newcommand{\FontMicro}{\fontsize{13.5}{15.0}\selectfont}
+
+\newcommand{\SecTitle}[2]{%
+  {\bfseries\FontSec\color{OchreDk}#1}\hspace{2.8mm}%
+  {\bfseries\FontSec\color{InkDark}#2}%
+}
+
+\begin{document}
+\null%
+\begin{tikzpicture}[remember picture, overlay]
+\begin{scope}[shift={(current page.north west)}, x=1mm, y=-1mm]
+
+  \fill[PaperBg] (0,0) rectangle (1000,707);
+
+  \fill[InkDark] (0,0) rectangle (506,61);
+  \fill[Ochre]   (506,0) rectangle (1000,61);
+
+  \node[anchor=west, inner sep=0pt, align=left, text width=476mm] at (24, 30.5) {%
+    {\bfseries\fontsize{56}{58}\selectfont\color{PaperLight}%
+      Matematyka\hspace{3.2mm}potknięć}\\[0.8mm]
+    {\itshape\fontsize{27.0}{29.5}\selectfont\color{OnDark}%
+      Co Fourier\/\ i~Shannon mówią o~chorobie Parkinsona?}\\[1.2mm]
+    {\FontSub\color{OnDark}%
+      \textbf{\textcolor{PaperLight}{Mikołaj Tomczak, Zofia Maj}}}%
+  };
+
+  \draw[InkDark, opacity=0.32, line width=0.9pt] (753, 7) -- (753, 54);
+
+  \node[anchor=center, align=center, text width=240mm] at (629.5, 30.5) {%
+    {\bfseries\fontsize{42}{44}\selectfont\color{InkDark}0.932}{\bfseries\fontsize{20.5}{22.5}\selectfont\color{InkDark}\hspace{2.0mm}AUC}\\[0.9mm]
+    {\bfseries\FontSub\color{InkDark}Nomogram z~3 filarów sygnału}\\[0.5mm]
+    {\FontBody\color{InkDark}przewaga \textbf{+10.7 pkt proc.} nad biomechaniką (0.825)}\\[0.4mm]
+    {\FontCap\color{InkDark}sam nacisk stóp $\cdot$ CI 0.90--0.97 $\cdot$ $p\,{=}\,0.002$}
+  };
+  \node[anchor=center, align=center, text width=240mm] at (876.5, 30.5) {%
+    {\bfseries\fontsize{42}{44}\selectfont\color{InkDark}0.934}{\bfseries\fontsize{20.5}{22.5}\selectfont\color{InkDark}\hspace{2.0mm}Nested CV}\\[0.9mm]
+    {\bfseries\FontSub\color{InkDark}Walidacja zagnieżdżona bez przecieku}\\[0.5mm]
+    {\FontBody\color{InkDark}stabilny wynik na nowych pacjentach ($\pm 0.003$)}\\[0.4mm]
+    {\FontCap\color{InkDark}3 podgrupy PhysioNet ($\mathrm{AUC}\,{>}\,0.90$) $\cdot$ zero skal}
+  };
+
+  \draw[Hairline, line width=0.8pt] (338, 66) -- (338, 668);
+  \draw[Hairline, line width=0.8pt] (661, 66) -- (661, 668);
+
+  \fill[SandBg] (24, 66) rectangle (329, 263.5);
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=293mm] at (30, 69.5) {%
+    \SecTitle{01}{Jak matematyka widzi chód?}\\[0.8mm]
+    {\FontBody\color{BodyInk}%
+      Choroba Parkinsona (PD) zaburza rytm chodu: kroki są krótsze i~niesymetryczne, pojawia się szuranie i~potknięcia. W~\textbf{PhysioNet (\textit{Gait in PD})} \textcolor{ColCo}{\textbf{72 zdrowych}} i~\textcolor{ColPt}{\textbf{93 z~PD}} ($N{=}165$) idą ok.~2~min z~\textbf{16 czujnikami} (\textbf{VGRF}, $100\,\mathrm{Hz}$, bez $2\,\mathrm{s}$ rozruchu i~hamowania).}%
+  };
+
+  \begin{scope}[shift={(0, -30.5)}]
+  \fill[PaperLight] (29, 138) rectangle (324, 228);
+  \draw[CardBorder, line width=0.7pt] (29, 138) rectangle (324, 228);
+
+  \node[anchor=west, inner sep=0pt] at (33, 142.5) {{\bfseries\FontCap\color{ColCo}Zdrowy: $F_L$, $F_R$ i suma $F_L{+}F_R$}};
+  \node[anchor=west, inner sep=0pt] at (189.0, 142.5) {{\bfseries\FontCap\color{ColPt}PD: szuranie}};
+  \node[anchor=center, inner sep=0pt] at (290.5, 142.5) {{\bfseries\FontCap\color{InkDark}Wkładka (8)}};
+
+  \draw[Hairline, line width=0.7pt] (186.5, 140) -- (186.5, 212);
+  \draw[Hairline, line width=0.7pt] (257.5, 140) -- (257.5, 212);
+
+  \draw[CardBorder, line width=0.8pt] (33, 169) -- (183, 169);
+
+  \fill[InkDark] (46, 148.5) circle (2.0);
+  \draw[InkDark, line width=1.8pt] (46, 150.5) -- (46, 159.0);
+  \draw[InkDark, line width=1.2pt] (46, 152.3) -- (41.8, 156.6) (46, 152.3) -- (50.2, 156.3);
+  \draw[SlateInk, dashed, line width=1.5pt] (46, 159.0) -- (41.0, 164.0) -- (37.8, 168.5);
+  \draw[ColCo, line width=2.4pt] (46, 159.0) -- (50.5, 163.8) -- (54.5, 168.5) -- (56.8, 166.8);
+  \node[anchor=north, inner sep=0pt] at (46, 169.8) {{\bfseries\FontMicro\color{ColCo}pięta L}};
+
+  \fill[InkDark] (83, 147.9) circle (2.0);
+  \draw[InkDark, line width=1.8pt] (83, 149.9) -- (83, 158.4);
+  \draw[InkDark, line width=1.2pt] (83, 151.7) -- (80.5, 156.8) (83, 151.7) -- (85.5, 156.8);
+  \draw[SlateInk, dashed, line width=1.5pt] (83, 158.4) -- (87.2, 162.7) -- (84.2, 166.4);
+  \draw[ColCo, line width=2.4pt] (83, 158.4) -- (83, 168.5) -- (86.8, 168.5);
+  \node[anchor=north, inner sep=0pt] at (83, 169.8) {{\bfseries\FontMicro\color{ColCo}podparcie L}};
+
+  \fill[InkDark] (120, 148.5) circle (2.0);
+  \draw[InkDark, line width=1.8pt] (120, 150.5) -- (120, 159.0);
+  \draw[InkDark, line width=1.2pt] (120, 152.3) -- (115.8, 156.3) (120, 152.3) -- (124.2, 156.6);
+  \draw[ColCo, line width=2.4pt] (120, 159.0) -- (115.0, 164.0) -- (111.5, 168.5);
+  \draw[SlateInk, dashed, line width=1.7pt] (120, 159.0) -- (124.5, 163.8) -- (128.5, 168.5) -- (130.8, 166.8);
+  \node[anchor=north, inner sep=0pt] at (120, 169.8) {{\bfseries\FontMicro\color{InkDark}palce L / pięta P}};
+
+  \fill[InkDark] (160, 147.9) circle (2.0);
+  \draw[InkDark, line width=1.8pt] (160, 149.9) -- (160, 158.4);
+  \draw[InkDark, line width=1.2pt] (160, 151.7) -- (157.5, 156.8) (160, 151.7) -- (162.5, 156.8);
+  \draw[SlateInk, dashed, line width=1.7pt] (160, 158.4) -- (160, 168.5) -- (163.8, 168.5);
+  \draw[ColCo, line width=2.4pt] (160, 158.4) -- (164.2, 162.7) -- (161.2, 166.4);
+  \node[anchor=north, inner sep=0pt] at (160, 169.8) {{\bfseries\FontMicro\color{SlateInk}przenosz. L}};
+
+  \draw[CardBorder, line width=0.8pt] (190, 169) -- (254, 169);
+  \fill[ColPt] (208, 149.7) circle (2.0);
+  \draw[ColPt, line width=1.8pt] (207.0, 151.7) -- (203.2, 159.4);
+  \draw[ColPt, line width=1.2pt] (205.8, 154.0) -- (209.0, 158.2);
+  \draw[SlateInk, dashed, line width=1.5pt] (203.2, 159.4) -- (200.8, 164.2) -- (199.5, 168.5);
+  \draw[ColPt, line width=2.3pt] (203.2, 159.4) -- (207.0, 164.2) -- (209.0, 168.5) -- (212.5, 168.5);
+  \fill[ColPt] (240, 150.5) circle (2.0);
+  \draw[ColPt, line width=1.8pt] (238.8, 152.5) -- (234.5, 159.8);
+  \draw[ColPt, line width=1.2pt] (237.2, 154.6) -- (241.2, 158.0);
+  \draw[SlateInk, dashed, line width=1.5pt] (234.5, 159.8) -- (231.8, 164.6) -- (230.5, 168.5);
+  \draw[ColPt, line width=2.3pt] (234.5, 159.8) -- (239.2, 164.6) -- (244.0, 168.5);
+  \draw[ColPt, line width=1.4pt] (245.2, 165.9) -- (247.8, 163.8) (246.2, 167.4) -- (249.4, 166.5) (245.5, 168.5) -- (248.6, 168.5);
+  \node[anchor=north, inner sep=0pt] at (222, 169.8) {{\bfseries\FontMicro\color{ColPt}krótki krok, potknięcie}};
+
+  \draw[CardBorder, line width=0.7pt] (38, 197) -- (182, 197);
+  \draw[CardBorder, line width=0.7pt] (38, 175.5) -- (38, 197);
+  \node[anchor=east, inner sep=0pt, rotate=90] at (35.5, 178.5) {{\bfseries\FontMicro\color{SlateInk}Siła}};
+  \draw[CardBorder, dotted, line width=0.8pt] (46, 175.5) -- (46, 210.5);
+  \draw[CardBorder, dotted, line width=0.8pt] (114, 175.5) -- (114, 205);
+  \draw[CardBorder, dotted, line width=0.8pt] (182, 175.5) -- (182, 210.5);
+
+  \fill[ColCo, opacity=0.16]
+    (46,197) .. controls (53,197) and (57,182.5) .. (64,183)
+             .. controls (71,183.5) and (76,188.5) .. (83,188.5)
+             .. controls (90,188.5) and (96,183.5) .. (103,184)
+             .. controls (110,184.5) and (116,197) .. (124,197) -- cycle;
+  \draw[ColCo, line width=2.0pt]
+    (46,197) .. controls (53,197) and (57,182.5) .. (64,183)
+             .. controls (71,183.5) and (76,188.5) .. (83,188.5)
+             .. controls (90,188.5) and (96,183.5) .. (103,184)
+             .. controls (110,184.5) and (116,197) .. (124,197) -- (182,197);
+
+  \draw[SlateInk, dashed, line width=1.4pt]
+    (114,197) .. controls (121,197) and (125,183) .. (132,183.5)
+              .. controls (139,184) and (144,188.5) .. (151,188.5)
+              .. controls (158,188.5) and (164,183.5) .. (171,184)
+              .. controls (175,184.5) and (179,189) .. (182,193.5);
+
+  \draw[OchreDk, line width=2.2pt]
+    (46,183) .. controls (53,177.2) and (60,179.8) .. (64,180.8)
+             .. controls (71,182.2) and (76,186.5) .. (83,186.5)
+             .. controls (90,186.5) and (96,181.2) .. (103,180.3)
+             .. controls (108,179.4) and (111,177.8) .. (114,183)
+             .. controls (121,177.2) and (128,179.8) .. (132,180.8)
+             .. controls (139,182.2) and (144,186.5) .. (151,186.5)
+             .. controls (158,186.5) and (164,181.2) .. (171,180.3)
+             .. controls (176,179.4) and (179,177.8) .. (182,183);
+
+  \node[anchor=west, inner sep=0pt] at (47.5, 176.8) {{\bfseries\fontsize{11.8}{12.8}\selectfont\color{OchreDk}suma $F_L{+}F_R$ ($T/2$)}};
+  \node[anchor=center, inner sep=0pt] at (83, 193.5) {{\bfseries\fontsize{11.8}{12.8}\selectfont\color{ColCo}$F_L$ ($T$)}};
+  \node[anchor=center, inner sep=0pt] at (151, 193.5) {{\bfseries\fontsize{11.8}{12.8}\selectfont\color{SlateInk}$F_R$}};
+
+  \draw[{Latex[length=2.2mm]}-{Latex[length=2.2mm]}, OchreDk, line width=1.1pt] (46, 202.0) -- (114, 202.0);
+  \node[fill=PaperLight, inner sep=1pt] at (80, 202.0) {{\bfseries\FontMicro\color{OchreDk}1 krok $T/2$ ($2f_0$)}};
+  \draw[{Latex[length=2.2mm]}-{Latex[length=2.2mm]}, InkDark, line width=1.1pt] (46, 208.8) -- (182, 208.8);
+  \node[fill=PaperLight, inner sep=1pt] at (114, 208.8) {{\bfseries\FontMicro\color{InkDark}cykl $T$ ($f_0\,{=}\,1/T$)}};
+
+  \draw[CardBorder, line width=0.7pt] (190, 197) -- (254, 197);
+  \fill[ColPt, opacity=0.18]
+    (193,197) .. controls (198,197) and (201,184.5) .. (209,184)
+              .. controls (216,183.5) and (220,187.5) .. (225,197) -- cycle;
+  \draw[ColPt, line width=2.2pt]
+    (193,197) .. controls (198,197) and (201,184.5) .. (209,184)
+              .. controls (216,183.5) and (220,187.5) .. (225,197) -- (231,197)
+              .. controls (235,197) and (238,188.5) .. (242,189.5)
+              .. controls (246,190.5) and (249,197) .. (253,197);
+  \node[anchor=north, align=center, inner sep=0pt, text width=62mm] at (222, 198.8) {%
+    {\FontMicro\color{ColPt}brak piku pięty,\\[-0.5mm]asymetria L/P $\to f_0$}};
+
+  \fill[SandBg, opacity=0.75]
+    (277, 203.5) .. controls (268, 203.5) and (267, 191) .. (269, 180)
+                 .. controls (270, 172.5) and (265, 162) .. (267, 154.5)
+                 .. controls (268, 147.5) and (283, 146.5) .. (290, 151.5)
+                 .. controls (295, 155.5) and (293, 167) .. (288, 177.5)
+                 .. controls (285, 185) and (287, 203.5) .. (277, 203.5) -- cycle;
+  \draw[InkDark, line width=1.2pt]
+    (277, 203.5) .. controls (268, 203.5) and (267, 191) .. (269, 180)
+                 .. controls (270, 172.5) and (265, 162) .. (267, 154.5)
+                 .. controls (268, 147.5) and (283, 146.5) .. (290, 151.5)
+                 .. controls (295, 155.5) and (293, 167) .. (288, 177.5)
+                 .. controls (285, 185) and (287, 203.5) .. (277, 203.5) -- cycle;
+  \foreach \px/\py in {273/155, 280/153, 287/158} {\fill[ColF3] (\px,\py) circle (2.2);}
+  \foreach \px/\py in {273/171.5, 283/172.5} {\fill[ColF2] (\px,\py) circle (2.2);}
+  \foreach \px/\py in {273/189, 282/189, 277.5/197} {\fill[ColF1] (\px,\py) circle (2.2);}
+  \node[anchor=west, inner sep=0pt] at (294.0, 156) {{\bfseries\FontMicro\color{ColF3}przód}};
+  \node[anchor=west, inner sep=0pt] at (291.0, 173) {{\bfseries\FontMicro\color{ColF2}śródstopie}};
+  \node[anchor=west, inner sep=0pt] at (290.0, 193) {{\bfseries\FontMicro\color{ColF1}pięta}};
+  \node[anchor=center, inner sep=0pt] at (290.5, 209.0) {{\bfseries\FontMicro\color{InkDark}L+P = 16 czujników}};
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=289mm] at (33, 213.5) {%
+    {\FontCap\color{SlateInk}%
+      \textbf{\textcolor{InkDark}{Rys.~1 (schemat).}} Stopa $F_L$ ma okres $T$ ($f_0$), a~suma $F_L{+}F_R$ okres $T/2$ ($2f_0$). W~PD szuranie spłaszcza falę M i~łamie symetrię.}%
+  };
+  \end{scope}
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=293mm] at (30, 203.0) {%
+    {\FontBody\color{BodyInk}%
+      Biomechanika sprowadza zapis do \textbf{6 miar} (kadencji, wymachu, podporu, podwójnego podporu, CV i~asymetrii L/P), gubiąc kształt fali. My badamy całą falę jako \textbf{proces stochastyczny} metodami \textbf{DSP}, bez skal lekarskich.}%
+  };
+
+  \fill[PaperLight] (29, 230.5) rectangle (324, 258.5);
+  \fill[OchreDk]    (29, 230.5) rectangle (34.2, 258.5);
+  \node[anchor=west, inner sep=0pt, align=left, text width=281mm] at (39.5, 244.5) {%
+    {\FontSub\color{InkDark}%
+      \textbf{\textcolor{OchreDk}{Teza:}} \textbf{Analiza fali nacisku (Fourier, autokorelacja i~entropia) odróżnia PD skuteczniej ($\mathrm{AUC}\,{=}\,0.932$) niż biomechanika ($0.825$, $p\,{=}\,0.002$), bez skal klinicznych.}}%
+  };
+
+  \node[anchor=north west, inner sep=0pt] at (24, 271.5) {%
+    \SecTitle{02}{Trzy filary matematyczne (385 cech)}%
+  };
+
+  \fill[PaperLight] (24, 283.0) rectangle (329, 340.5);
+  \fill[ColF1] (24, 283.0) rectangle (329, 285.4);
+  \node[anchor=west, inner sep=0pt, align=left, text width=293mm] at (30, 313.0) {%
+    {\bfseries\FontSub\color{ColF1}F1\hspace{1.8mm}Analiza Fouriera: z~jakich rytmów składa się chód?}\hfill
+    {\FontCap\color{SlateInk}143 cechy}\\[0.9mm]
+    {\FontBody\color{BodyInk}Rozkład energii po częstościach. Szuranie wygładza krok, tłumi harmoniczne i~obniża \textit{roll-off 85\%}:}\\[2.2mm]
+    \makebox[\linewidth][c]{{\FontMath\color{InkDark}$\hat{S}_{xx}(f) = \dfrac{1}{K\,f_s\,\|w\|_2^2}\sum_{m=1}^{K}\left|\mathcal{F}\{w\cdot x_m\}\right|^2$ \ {\FontCap\color{SlateInk}(Welch)}}}\\[2.2mm]
+    {\FontCap\color{SlateInk}\textbf{gdzie} $\hat{S}_{xx}(f)$: moc; $K$: okna; $f_s{=}100\,\mathrm{Hz}$; $w$: okno Hanna ($\|w\|_2^2{=}\sum w_n^2$); $x_m$: wycinek; $\mathcal{F}$: transformata Fouriera.}%
+  };
+
+  \fill[PaperLight] (24, 346.5) rectangle (329, 404.0);
+  \fill[ColF2] (24, 346.5) rectangle (329, 348.9);
+  \node[anchor=west, inner sep=0pt, align=left, text width=293mm] at (30, 376.5) {%
+    {\bfseries\FontSub\color{ColF2}F2\hspace{1.8mm}Autokorelacja: jak krok przypomina poprzedni?}\hfill
+    {\FontCap\color{SlateInk}95 cech}\\[0.9mm]
+    {\FontBody\color{BodyInk}Powtarzalność i~gładkość fali: asymetria PD obniża $R(T/2)$, a~szuranie wydłuża $\tau_{0.5}/T$ ($R_{xx}(\tau_{0.5}){=}0.5$):}\\[2.2mm]
+    \makebox[\linewidth][c]{{\FontMath\color{InkDark}$R_{xx}(\tau) = \dfrac{1}{(N-\tau)\,\hat{\sigma}_x^2}\sum_{t=1}^{N-\tau} \tilde{x}_t\tilde{x}_{t+\tau}, \quad \tilde{x}_t = x_t - \bar{x}$}}\\[2.2mm]
+    {\FontCap\color{SlateInk}\textbf{gdzie} $R_{xx}(\tau)$: podobieństwo po $\tau$; $N$: próbki; $x_t$: nacisk; $\bar{x}, \hat{\sigma}_x^2$: średnia i~wariancja (estymator zgodny, $R_{xx}(0){=}1$).}%
+  };
+
+  \fill[PaperLight] (24, 410.0) rectangle (329, 470.0);
+  \fill[ColF3] (24, 410.0) rectangle (329, 412.4);
+  \node[anchor=west, inner sep=0pt, align=left, text width=293mm] at (30, 441.2) {%
+    {\bfseries\FontSub\color{ColF3}F3\hspace{1.8mm}Entropia Shannona: rytm czy rozmycie?}\hfill
+    {\FontCap\color{SlateInk}147 cech}\\[0.9mm]
+    {\FontBody\color{BodyInk}Koncentracja widma na skali $[0,1]$ (0: ostre piki, 1: widmo płaskie jak szum) dzięki czynnikowi $1/\log M$:}\\[2.2mm]
+    \makebox[\linewidth][c]{{\FontMath\color{InkDark}$H_{\mathrm{FFT}} = -\dfrac{1}{\log M}\sum_{k=1}^{M} p_k\log p_k, \quad p_k = \dfrac{S_{xx}(f_k)}{\sum_{j=1}^{M} S_{xx}(f_j)} \quad (M\ge 2)$}}\\[2.2mm]
+    {\FontCap\color{SlateInk}\textbf{gdzie} $M$: pasma; $p_k$: udział mocy ($\sum p_k{=}1$, $0\log 0:=0$). Dalej: $H_{\min}{=}\min_{16} H_{\mathrm{FFT}}$ (1~czuj.), $H_{\Sigma}{=}H_{\mathrm{FFT}}(F_L{+}F_R)$.}%
+  };
+
+  \fill[PaperLight] (24, 476.0) rectangle (329, 533.0);
+  \fill[ColF1] (24, 476.0) rectangle (176.5, 478.4);
+  \fill[ColF2] (176.5, 476.0) rectangle (329, 478.4);
+  \node[anchor=west, inner sep=0pt, align=left, text width=293mm] at (30, 505.7) {%
+    {\FontBody\color{InkDark}%
+      \textbf{Twierdzenie Wienera--Chinczyna (\textcolor{ColF1}{F1} $\longleftrightarrow$ \textcolor{ColF2}{F2}):} dla procesu stacjonarnego widmo jest transformatą autokorelacji:}\\[2.0mm]
+    \makebox[\linewidth][c]{{\FontMath\color{InkDark}$S_{xx}(f) = \dfrac{\sigma_x^2}{f_s}\,\mathcal{F}\{R_{xx}(\tau)\}$}}\\[2.0mm]
+    {\FontCap\color{BodyInk}%
+      \textbf{W~praktyce:} estymator Welcha zakłada lokalną quasi-stacjonarność w~krótkich oknach (bez 2~s rozruchu i~hamowania).}%
+  };
+
+  \fill[SandBg] (24, 542) rectangle (329, 668);
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=293mm] at (30, 546.0) {%
+    \SecTitle{03}{Asymetria i zależności kanałów (JSD, MI)}\\[0.7mm]
+    {\FontBody\color{BodyInk}%
+      Pary czujników (L/P i~pięta--przód): \textbf{najsilniejszy blok w~nomogramie (07)}.}%
+  };
+
+  \fill[PaperLight] (30, 570.5) rectangle (323, 616.5);
+  \draw[CardBorder, line width=0.6pt] (30, 570.5) rectangle (323, 616.5);
+  \node[anchor=west, inner sep=0pt, align=left, text width=285mm] at (34, 593.5) {%
+    {\FontBody\color{InkDark}%
+      \textbf{\textcolor{ColF3}{Dywergencja JSD:}} symetryczna rozbieżność widm (\mbox{$\mathrm{JSD}{=}0 \iff P{=}Q$}):}\\[1.8mm]
+    \makebox[\linewidth][c]{{\FontMath\color{InkDark}$\mathrm{JSD}(P\|Q) = H_2\!\left(\dfrac{P+Q}{2}\right) - \dfrac{1}{2}\big(H_2(P) + H_2(Q)\big) \;\in\; [0,1]\,\mathrm{bit}$}}\\[1.8mm]
+    {\FontCap\color{SlateInk}\textbf{gdzie} $H_2(P){=}-\sum p_k\log_2 p_k$: entropia w~bitach; $P, Q$: unormowane widma pary czujników.}%
+  };
+
+  \fill[PaperLight] (30, 620.5) rectangle (323, 664.0);
+  \draw[CardBorder, line width=0.6pt] (30, 620.5) rectangle (323, 664.0);
+  \node[anchor=west, inner sep=0pt, align=left, text width=285mm] at (34, 642.2) {%
+    {\FontBody\color{InkDark}%
+      \textbf{\textcolor{ColF3}{Informacja wzajemna (MI):}} nieliniowa zależność (\mbox{$I(X;Y){=}0$} dla niezależnych):}\\[1.8mm]
+    \makebox[\linewidth][c]{{\FontMath\color{InkDark}$I(X;Y) = H_2(X) + H_2(Y) - H_2(X,Y) \;\ge\; 0$}}\\[1.8mm]
+    {\FontCap\color{SlateInk}\textbf{gdzie} $X, Y$: przebiegi w~16 równych koszykach ($[-3,3]$); $H_2(X,Y)$: entropia łączna (normowane przez $\sqrt{H_2(X)H_2(Y)}$).}%
+  };
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=305mm] at (347, 66) {%
+    \SecTitle{04}{Co Fourier i autokorelacja widzą u pacjenta?}\\[0.8mm]
+    {\FontBody\color{BodyInk}%
+      Prawdziwa para (\textcolor{ColCo}{\textbf{zdrowy SiCo13}} i~\textcolor{ColPt}{\textbf{PD SiPt07}}):\\[0.5mm]
+      \textbf{(1)~Surowy nacisk:} wygląda podobnie, samo tempo kroku nie wystarcza.\\[0.4mm]
+      \textbf{(2)~Widmo Fouriera:} u~zdrowego moc w~$2f_0$, w~PD asymetria przesuwa pik na~$f_0$.\\[0.4mm]
+      \textbf{(3)~Autokorelacja:} po 1~kroku ($T/2$) zdrowy się pokrywa ($+0.77$), w~PD symetria znika ($-0.08$), choć po 2~krokach ($T$) rytm wraca ($+0.70$).}%
+  };
+
+  \node[anchor=north, inner sep=0pt] at (499.5, 123.0) {%
+    \includegraphics[width=272mm]{img/poster_fig1_fourier_autocorr.png}%
+  };
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=305mm] at (347, 280.5) {%
+    {\FontBody\color{BodyInk}%
+      \textbf{Rys.~2.} Gdy gołe oko widzi podobny przebieg (1), Fourier (2) i~autokorelacja (3) obnażają utratę symetrii L/P ($R(T/2): 0.77 \to -0.08$, $H_{\Sigma}: 0.55 \to 0.68$).}%
+  };
+
+  \fill[SandBg] (347, 300) rectangle (652, 524);
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=293mm] at (353, 303.2) {%
+    \SecTitle{05}{Dlaczego $H_{\min}$ spada, a $H_{\Sigma}$ rośnie?}\\[0.4mm]
+    {\FontBody\color{BodyInk}%
+      Skąd bierze się spadek $R(T/2)$ i~przeciwny znak zmian entropii w~PD?}%
+  };
+
+  \fill[PaperLight] (353, 324.0) rectangle (646.0, 381.0);
+  \draw[CardBorder, line width=0.6pt] (353, 324.0) rectangle (646.0, 381.0);
+  \node[anchor=west, inner sep=0pt, align=left, text width=285mm] at (357, 352.5) {%
+    {\FontBody\color{InkDark}%
+      \textbf{\textcolor{ColF1}{Lemat (symetria półokresu).}} Dla $T$-okresowego sygnału $x(t)=\sum_{n=1}^{\infty} a_n\cos(2\pi n f_0 t+\phi_n)$ ($\sum a_n^2{<}\infty$) o~autokorelacji $R_{xx}(\tau)=\gamma_{xx}(\tau)/\gamma_{xx}(0)$:}\\[2.2mm]
+    \makebox[\linewidth][c]{{\FontMath\color{InkDark}$R_{xx}(T/2) = \dfrac{P_{\mathrm{parz}} - P_{\mathrm{nieparz}}}{P_{\mathrm{parz}} + P_{\mathrm{nieparz}}} \quad\Longrightarrow\quad \dfrac{P_{\mathrm{parz}}}{P} = \dfrac{1 + R_{xx}(T/2)}{2}$}}\\[2.2mm]
+    {\FontCap\color{SlateInk}%
+      \textbf{gdzie} $f_0{=}1/T$: częstość; $a_n, \phi_n$: amplituda i~faza; $P_{\mathrm{parz}}{=}\frac{1}{2}\sum_{2\mid n} a_n^2$, $P_{\mathrm{nieparz}}{=}\frac{1}{2}\sum_{2\nmid n} a_n^2$; $P{=}P_{\mathrm{parz}}{+}P_{\mathrm{nieparz}}$.}%
+  };
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=293mm] at (353, 384.0) {%
+    {\FontBody\color{BodyInk}%
+      \textbf{\textit{Dowód:}} \textbf{(1)}~Z~ortogonalności cosinusów otrzymujemy autokowariancję (oraz $\gamma_{xx}(0)=P$):}\\[1.3mm]
+    \makebox[\linewidth][c]{{\FontBody\color{InkDark}$\gamma_{xx}(\tau) = \dfrac{1}{T}\!\displaystyle\int_0^T x(t)\,x(t+\tau)\,dt = \dfrac{1}{2}\sum_{n=1}^{\infty} a_n^2 \cos(2\pi n f_0 \tau)$}}\\[1.5mm]
+    {\FontBody\color{BodyInk}%
+      \textbf{(2)}~Podstawiając $\tau{=}T/2$, mamy $\cos(\pi n){=}(-1)^n$, więc:}\\[1.3mm]
+    \makebox[\linewidth][c]{{\FontBody\color{InkDark}$\gamma_{xx}(T/2) = P_{\mathrm{parz}} - P_{\mathrm{nieparz}} \quad\Longrightarrow\quad R_{xx}(T/2) = \dfrac{P_{\mathrm{parz}} - P_{\mathrm{nieparz}}}{P}$}}\llap{$\square$}\\[1.8mm]
+    {\FontBody\color{BodyInk}%
+      \textbf{Niestacjonarność w~PD:} wahania długości kroku i~potknięcia rozmywają widmo i~obniżają $R(T/2)$, wzmacniając efekt.}%
+  };
+
+  \draw[CardBorder, line width=0.7pt] (353, 452.5) -- (646, 452.5);
+  \draw[CardBorder, line width=0.7pt] (499.5, 455.2) -- (499.5, 483.8);
+
+  \node[anchor=center, inner sep=0pt, align=center] at (368.5, 469.5) {%
+    {\bfseries\fontsize{22.0}{23.0}\selectfont\color{ColPt}$H_{\Sigma}$\,\raisebox{0.5pt}{\fontsize{19}{19}\selectfont$\uparrow$}}\\[1.0mm]
+    {\bfseries\FontCap\color{ColPt}$0.55 \to 0.68$}\\[0.4mm]
+    {\bfseries\scshape\FontMicro\color{SlateInk}suma stóp}%
+  };
+  \node[anchor=west, inner sep=0pt, align=left, text width=107mm] at (388.5, 469.5) {%
+    {\FontCap\color{BodyInk}\raggedright%
+      \textbf{\textcolor{InkDark}{Suma ($F_L{+}F_R$):}} brak symetrii odsłania $f_0, 3f_0$, moc rozlewa się na więcej pików (Rys.~2: $\approx 89\% \to 46\%$).}%
+  };
+
+  \node[anchor=center, inner sep=0pt, align=center] at (520.5, 469.5) {%
+    {\bfseries\fontsize{22.0}{23.0}\selectfont\color{ColF3}$H_{\min}$\,\raisebox{0.5pt}{\fontsize{19}{19}\selectfont$\downarrow$}}\\[1.0mm]
+    {\bfseries\FontCap\color{ColF3}$0.39 \to 0.35$}\\[0.4mm]
+    {\bfseries\scshape\FontMicro\color{SlateInk}1 czujnik}%
+  };
+  \node[anchor=west, inner sep=0pt, align=left, text width=104mm] at (542.5, 469.5) {%
+    {\FontCap\color{BodyInk}\raggedright%
+      \textbf{\textcolor{InkDark}{1~czujnik:}} szuranie wygładza falę stopy i~tłumi wyższe harmoniczne, zawężając widmo (06).}%
+  };
+
+  \begin{scope}[shift={(0, 12.5)}]
+  \fill[PaperLight] (353, 474) rectangle (447, 508.5);
+  \draw[ColCo, line width=1.0pt] (353, 474) rectangle (447, 508.5);
+  \draw[CardBorder, line width=0.8pt] (360, 496.5) -- (440, 496.5);
+  \fill[ColCo, opacity=0.25] (360,496.5) -- (374,496.5) -- (379,492.0) -- (384,496.5) -- (392,496.5) -- (399,482.5) -- (406,496.5) -- (417,496.5) -- (422,491.0) -- (427,496.5) -- (440,496.5) -- cycle;
+  \draw[ColCo, line width=2.2pt] (360,496.5) -- (374,496.5) -- (379,492.0) -- (384,496.5) -- (392,496.5) -- (399,482.5) -- (406,496.5) -- (417,496.5) -- (422,491.0) -- (427,496.5) -- (440,496.5);
+  \node[anchor=north, align=center] at (400, 474.6) {{\bfseries\FontCap\color{ColCo}Zdrowy: suma (Rys.~2)}};
+  \node[anchor=south, align=center] at (400, 507.8) {{\bfseries\FontCap\color{ColCo}$H_{\Sigma}\,{=}\,0.55$}};
+
+  \fill[PaperLight] (452, 474) rectangle (546, 508.5);
+  \draw[ColPt, line width=1.0pt] (452, 474) rectangle (546, 508.5);
+  \draw[CardBorder, line width=0.8pt] (459, 496.5) -- (539, 496.5);
+  \fill[ColPt, opacity=0.25] (459,496.5) -- (468,486.5) -- (478,492.0) -- (490,484.5) -- (502,491.0) -- (514,487.5) -- (526,492.0) -- (539,496.5) -- cycle;
+  \draw[ColPt, line width=2.2pt] (459,496.5) -- (468,486.5) -- (478,492.0) -- (490,484.5) -- (502,491.0) -- (514,487.5) -- (526,492.0) -- (539,496.5);
+  \node[anchor=north, align=center] at (499, 474.6) {{\bfseries\FontCap\color{ColPt}PD: suma (Rys.~2)}};
+  \node[anchor=south, align=center] at (499, 507.8) {{\bfseries\FontCap\color{ColPt}$H_{\Sigma}\,{=}\,0.68$}};
+
+  \fill[PaperLight] (551, 474) rectangle (646, 508.5);
+  \draw[SlateInk, line width=1.0pt] (551, 474) rectangle (646, 508.5);
+  \draw[CardBorder, line width=0.8pt] (558, 496.5) -- (639, 496.5);
+  \fill[SlateInk, opacity=0.20] (558,496.5) -- (558,486.5) -- (569,488.5) -- (580,485.5) -- (592,488.5) -- (603,486.5) -- (614,488.5) -- (626,485.5) -- (639,487.5) -- (639,496.5) -- cycle;
+  \draw[SlateInk, line width=2.2pt] (558,486.5) -- (569,488.5) -- (580,485.5) -- (592,488.5) -- (603,486.5) -- (614,488.5) -- (626,485.5) -- (639,487.5);
+  \node[anchor=north, align=center] at (598.5, 474.6) {{\bfseries\FontCap\color{SlateInk}Szum płaski (schemat)}};
+  \node[anchor=south, align=center] at (598.5, 507.8) {{\bfseries\FontCap\color{SlateInk}$H \to 1.0$}};
+  \end{scope}
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=305mm] at (347, 528) {%
+    \SecTitle{06}{Pojedynczy biomarker kontra biomechanika}\\[0.8mm]
+    {\FontBody\color{BodyInk}%
+      W~całej grupie ($N{=}165$) pojedyncze cechy dzielą chód (Mann--Whitney, $p<10^{-11}$): w~PD spada \textit{roll-off 85\%} ($1.76 \to 1.17\,\mathrm{Hz}$) i~$H_{\min}$ ($0.39 \to 0.35$), a~rośnie $\tau_{0.5}/T$ ($0.134 \to 0.145$).\\[0.8mm]
+      \textbf{Eksploracja (post hoc z~385 cech):} samo $H_{\min}$ daje $\mathrm{AUC}\,{=}\,0.846$ wobec $0.825$ biomechaniki ($p\,{=}\,0.61$, brak dowodu równoważności):}%
+  };
+
+  \node[anchor=north, inner sep=0pt] at (499.5, 580.0) {%
+    \includegraphics[width=272mm]{img/poster_fig2_biomarkers_kde.png}%
+  };
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=306mm] at (670, 66) {%
+    \SecTitle{07}{Nomogram: od 385 cech do ryzyka PD}\\[0.8mm]
+    {\FontBody\color{BodyInk}%
+      Łączymy 385 cech w~\textbf{12 bloków} (4~na filar) w~regresji logistycznej $L_2$. Przy $p{>}N$ chroni kara $L_2$ i~skalowanie $1/\sqrt{p_m}$ (Nested CV $0.934{\pm}0.003$). Poniżej 6~najsilniejszych bloków i~pozostałe 6:}\\[2.4mm]
+    \makebox[\linewidth][c]{{\FontMath\color{InkDark}$\mathrm{logit}\,P(\mathrm{PD}) = \beta_0 + \sum_{m=1}^{12} \beta_m Z_m$}}\\[2.0mm]
+    {\FontCap\color{SlateInk}\textbf{gdzie} $P(\mathrm{PD})$: ryzyko PD; $Z_m, \beta_m$: wynik i~waga bloku; $\beta_0$: wyraz wolny; $p_m$: liczba cech bloku.}\\[3.6mm]
+    {\FontBody\color{BodyInk}%
+      \textbf{\textcolor{InkDark}{Przykład dla pary z~Rys.~2:}} sumujemy punkty u~góry (lewo zdrowy, prawo PD). Jedna oś myli (JSD), lecz suma 12 bloków rozdziela: \textcolor{ColCo}{\textbf{SiCo13: 148 pkt (8.8\%)}} vs \textcolor{ColPt}{\textbf{SiPt07: 236 pkt (87.8\%)}}.}%
+  };
+
+  \node[anchor=north, inner sep=0pt] at (823, 140.5) {%
+    \includegraphics[width=292mm]{img/poster_fig3_hero_nomogram.png}%
+  };
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=306mm] at (670, 294) {%
+    \SecTitle{08}{Walidacja modeli, spójność i ograniczenia}\\[0.7mm]
+    {\FontBody\color{BodyInk}%
+      Wszystkie modele i~skalowania (w~tym Yeo--Johnson) uczyliśmy wyłącznie w~foldach treningowych po pacjencie (OOF, \textbf{10$\times$5}, \textbf{Nested CV}). Wszystkie 8~modeli DSP daje OOF AUC \textbf{0.909--0.937} wobec \textbf{0.825} biomechaniki. Zestawiamy 3~modele (9~pod QR):}%
+  };
+
+  \node[anchor=north, inner sep=0pt] at (823, 334.0) {%
+    \includegraphics[width=290mm]{img/poster_fig4_roc_cm.png}%
+  };
+
+  \node[anchor=north west, inner sep=0pt] at (670, 410.0) {%
+    {\FontCap\color{BodyInk}%
+    \renewcommand{\arraystretch}{1.04}%
+    \begin{tabular*}{306mm}{@{\extracolsep{\fill}}lccccc@{}}
+      \toprule
+      \textit{Model (walidacja po pacjencie)} & \textit{OOF AUC} & \textit{10$\times$5 CV} & \textit{Nested CV} & \textit{Trafność} & \textit{$F_1$} \\
+      \midrule
+      \textbf{\textcolor{ColF1}{Nomogram (LR $L_2$, 12 bloków)}} & \textbf{\textcolor{ColF1}{0.932}} & $0.929{\pm}0.009$ & \textbf{$0.934{\pm}0.003$} & 84.8\% & 0.865 \\
+      \textbf{\textcolor{OchreDk}{SVM RBF (3 filary, nieliniowy)}} & \textbf{\textcolor{OchreDk}{0.917}} & $0.916{\pm}0.009$ & $0.921{\pm}0.007$ & \textbf{86.1\%} & \textbf{0.876} \\
+      \textcolor{SlateInk}{Biomechanika (LR $L_2$, 6 cech)} & \textcolor{SlateInk}{0.825} & $0.829{\pm}0.009$ & $0.832{\pm}0.007$ & 77.6\% & 0.802 \\
+      \bottomrule
+    \end{tabular*}}%
+  };
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=306mm] at (670, 445.0) {%
+    {\FontBody\color{BodyInk}%
+      \textbf{\textcolor{InkDark}{Nomogram vs SVM:}} prosty model daje najwyższe AUC (13~pominiętych PD, 12~FP na 165), na równi z~SVM~RBF.\\[0.6mm]
+      \textbf{\textcolor{InkDark}{Stadia Hoehn--Yahr:}} łagodne PD (${\le}\,2.0$, $n{=}55$): \textbf{AUC~$=$~0.919}, czułość \textbf{83.6\%} (9/13 pominiętych), zaawansowane (${\ge}\,2.5$, $n{=}38$): \textbf{AUC~$=$~0.951}, \textbf{89.5\%} (4~pominiętych).}%
+  };
+
+  \fill[PaperLight] (670, 485) rectangle (820, 574);
+  \draw[CardBorder, line width=0.6pt] (670, 485) rectangle (820, 574);
+  \fill[ColF1] (670, 485) rectangle (820, 487.4);
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=142mm] at (674.5, 490.0) {%
+    {\bfseries\FontSub\color{ColF1}Spójność w~3 podgrupach}\\[0.6mm]
+    {\FontCap\color{SlateInk}OOF AUC: \textcolor{ColF1}{\textbf{$\bullet$ Nomogram}} vs \textcolor{SlateInk}{$\circ$ Biomech.}}%
+  };
+
+  \draw[CardBorder, line width=0.8pt] (716, 560.5) -- (804, 560.5);
+  \foreach \xv/\lbl in {716.0/0.70, 745.3/0.80, 774.7/0.90, 804.0/1.00} {
+    \draw[SlateInk, dashed, opacity=0.30, line width=0.6pt] (\xv, 513.5) -- (\xv, 560.5);
+    \draw[CardBorder, line width=0.8pt] (\xv, 560.5) -- (\xv, 562.5);
+    \node[anchor=north, inner sep=0pt] at (\xv, 563.5) {{\FontMicro\color{SlateInk}\lbl}};
+  }
+  \draw[ColF1, dashed, opacity=0.55, line width=0.9pt] (774.7, 513.5) -- (774.7, 560.5);
+
+  \node[anchor=west, inner sep=0pt] at (674.5, 522.0) {{\FontCap\color{InkDark}\textbf{Ga} {\color{SlateInk}(47)}}};
+  \draw[ColF1, opacity=0.45, line width=2.2pt] (757.4, 522.0) -- (777.0, 522.0);
+  \fill[PaperLight] (757.4, 522.0) circle (2.5);
+  \draw[SlateInk, line width=1.6pt] (757.4, 522.0) circle (2.5);
+  \node[anchor=east, inner sep=0pt] at (753.6, 522.0) {{\FontMicro\color{SlateInk}0.841}};
+  \fill[ColF1] (777.0, 522.0) circle (2.8);
+  \node[anchor=west, inner sep=0pt] at (780.8, 522.0) {{\bfseries\FontMicro\color{ColF1}0.908}};
+
+  \node[anchor=west, inner sep=0pt] at (674.5, 537.0) {{\FontCap\color{InkDark}\textbf{Ju} {\color{SlateInk}(54)}}};
+  \draw[ColF1, opacity=0.45, line width=2.2pt] (760.3, 537.0) -- (784.6, 537.0);
+  \fill[PaperLight] (760.3, 537.0) circle (2.5);
+  \draw[SlateInk, line width=1.6pt] (760.3, 537.0) circle (2.5);
+  \node[anchor=east, inner sep=0pt] at (756.5, 537.0) {{\FontMicro\color{SlateInk}0.851}};
+  \fill[ColF1] (784.6, 537.0) circle (2.8);
+  \node[anchor=west, inner sep=0pt] at (788.4, 537.0) {{\bfseries\FontMicro\color{ColF1}0.934}};
+
+  \node[anchor=west, inner sep=0pt] at (674.5, 552.0) {{\FontCap\color{InkDark}\textbf{Si} {\color{SlateInk}(64)}}};
+  \draw[ColF1, opacity=0.45, line width=2.2pt] (739.8, 552.0) -- (787.9, 552.0);
+  \fill[PaperLight] (739.8, 552.0) circle (2.5);
+  \draw[SlateInk, line width=1.6pt] (739.8, 552.0) circle (2.5);
+  \node[anchor=east, inner sep=0pt] at (736.0, 552.0) {{\FontMicro\color{SlateInk}0.781}};
+  \fill[ColF1] (787.9, 552.0) circle (2.8);
+  \node[anchor=west, inner sep=0pt] at (791.7, 552.0) {{\bfseries\FontMicro\color{ColF1}0.945}};
+
+  \fill[SandBg] (826, 485) rectangle (976, 574);
+  \fill[Ochre] (826, 485) rectangle (976, 487.4);
+  \node[anchor=north west, inner sep=0pt, align=left, text width=142mm] at (830.5, 490.0) {%
+    {\bfseries\FontSub\color{InkDark}Ograniczenia i~uczciwa ocena}\\[1.0mm]
+    {\FontBody\color{BodyInk}\raggedright%
+      \textbf{\textcolor{OchreDk}{Jedna baza ($N{=}165$):}} PhysioNet, brak walidacji na innym sprzęcie.\\[0.9mm]
+      \textbf{\textcolor{OchreDk}{Eksploracja $H_{\min}$ (06):}} post hoc z~385 cech ($0.846$, $p{=}0.61$), nie równoważność.\\[0.9mm]
+      \textbf{\textcolor{OchreDk}{Zależność OOF:}} test DeLonga zakłada niezależność, OOF dzieli foldy.\\[0.9mm]
+      \textbf{\textcolor{OchreDk}{Swoistość:}} PD tylko vs zdrowi, bez innych zaburzeń chodu.}%
+  };
+
+  \fill[InkDark] (670, 578) rectangle (976, 668);
+
+  \node[anchor=north west, inner sep=0pt] at (677, 581.0) {%
+    {\bfseries\FontSec\color{OchreLt}09\hspace{2.6mm}\color{PaperLight}Wnioski}%
+  };
+  \draw[OnDark, opacity=0.25, line width=0.8pt] (677, 592.0) -- (898, 592.0);
+
+  \node[anchor=north west, inner sep=0pt, align=left, text width=221mm] at (677, 594.8) {%
+    {\FontBody\color{OnDark}\raggedright%
+      {\bfseries\color{OchreLt}1. Mechanizm:} Lemat wiąże $R(T/2)$ z~parzystymi harmonicznymi. W~Rys.~2 spadek z~\textcolor{PaperLight}{\textbf{$\approx$\,89\%}} do \textcolor{PaperLight}{\textbf{$\approx$\,46\%}} ilustruje asymetrię ($H_\Sigma\,\uparrow$), a~szuranie zawęża 1~czujnik ($H_{\min}\,\downarrow$).\\[1.0mm]
+      {\bfseries\color{OchreLt}2. Przewaga 3~filarów:} nomogram daje \textcolor{PaperLight}{\textbf{AUC~$=$~0.932}} (\textcolor{PaperLight}{\textbf{+10.7 pp}}, $p{=}0.002$, \textcolor{PaperLight}{\textbf{Nested CV $0.934{\pm}0.003$}}, 84.8\%, podgrupy ${>}\,0.90$), na równi z~SVM~RBF (86.1\%).\\[1.0mm]
+      {\bfseries\color{OchreLt}3. Co dalej?} Niezależna kohorta, badanie prospektywne wczesnego PD i~czujniki IMU.}%
+  };
+
+  \fill[PaperLight] (905, 584) rectangle (969, 662);
+  \node[anchor=center, inner sep=0pt] at (937, 614.0) {%
+    {\color{InkDark}\qrcode[level=M, height=52mm]{https://github.com/Kurama99905/Matematyka\_potkniec}}%
+  };
+  \node[anchor=north, align=center, text width=60mm] at (937, 642.2) {%
+    {\bfseries\FontMicro\color{InkDark}9 modeli,\\12 osi i kod}%
+  };
+
+  \fill[SandBg] (0,673) rectangle (1000,707);
+
+  \node[anchor=west, inner sep=0pt, align=left, text width=676mm] at (24, 690.0) {%
+    {\bfseries\scshape\FontCap\color{InkDark}Bibliografia:}\hspace{2.0mm}%
+    {\FontCap\color{SlateInk}%
+      [1]~A.~L.~Goldberger et al., \textit{PhysioNet: Gait in PD v1.0.0} (Yogev et al. 2005 [Ga]; Hausdorff et al. 2007 [Ju]; Frenkel-Toledo et al. 2005 [Si]), \textit{Circulation} 2000. \
+      [2]~P.~D.~Welch, \textit{IEEE T. Audio} 15(2), 1967. \
+      [3]~A.~Khinchin, \textit{Math. Ann.} 109, 1934. \
+      [4]~C.~E.~Shannon, \textit{BSTJ} 27, 1948. \
+      [5]~J.~Lin, \textit{IEEE TIT} 37(1), 1991. \
+      [6]~E.~R.~DeLong et al., \textit{Biometrics} 44, 1988.}%
+  };
+  \draw[CardBorder, line width=0.8pt] (706, 677) -- (706, 703);
+  \node[anchor=west, inner sep=0pt, align=left, text width=262mm] at (716, 690.0) {%
+    {\bfseries\scshape\FontCap\color{InkDark}Metodologia:}\hspace{2.0mm}%
+    {\FontCap\color{SlateInk}%
+      Zero skal klinicznych (UPDRS, Hoehn--Yahr, TUAG). Test DeLonga na OOF ($N{=}165$, walidacja po pacjencie).}%
+  };
+
+\end{scope}
+\end{tikzpicture}%
+\end{document}

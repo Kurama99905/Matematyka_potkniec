@@ -1,0 +1,4 @@
+Model,Nested_AUC,Nested_AUC_SD,Nested_F1,Nested_Recall,Nested_Spec,Nested_CA,Nested_MCC
+"SVM (RBF, BlockEq DSP)",0.9208,0.0069,0.8684,0.8638,0.838,0.8525,0.7008
+"LR (L2, BlockEq 12-osiowy Nomogram DSP)",0.9337,0.0029,0.8614,0.8459,0.8472,0.8465,0.6904
+"Baseline: LR Klasyczna biomechanika (6 cech)",0.8321,0.0074,0.8114,0.8172,0.7454,0.7859,0.5639

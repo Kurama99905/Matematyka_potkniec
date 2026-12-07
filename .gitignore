@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+
+data/
+results/features_cache.parquet
+results/features_cache.csv
+results/eval_artifacts.pkl
+
+poster/*.aux
+poster/*.log
+poster/*.out
+poster/*.fls
+poster/*.fdb_latexmk
+poster/*.synctex.gz
